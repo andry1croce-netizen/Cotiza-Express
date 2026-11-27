@@ -64,7 +64,6 @@
       padding-bottom: calc(112px + var(--safe-bottom) + var(--nav-lift));
     }
 
-    /* Barra inferior flotante tipo pill bien separada de gestos/botones del sistema */
     .mobile-bottom-nav {
       position: fixed;
       left: 12px;
@@ -104,7 +103,6 @@
       font-weight: 600;
     }
 
-    /* Dropdown predictivo */
     .autocomplete-dropdown {
       position: absolute;
       left: 0;
@@ -119,7 +117,6 @@
       box-shadow: 0 12px 24px -6px rgba(15, 23, 42, 0.18);
     }
 
-    /* Hoja de cotización */
     .quote-paper {
       font-family: Arial, Helvetica, sans-serif;
       background: #ffffff;
@@ -363,7 +360,6 @@
       page-break-inside: avoid;
     }
 
-    /* Ajustes responsivos en teléfonos para evitar distorsión o desborde */
     @media (max-width: 639px) {
       .quote-paper {
         padding: 14px 12px;
@@ -436,7 +432,6 @@
       }
     }
 
-    /* Configuración exclusiva para Impresión / Exportar PDF */
     @media print {
       @page {
         size: letter portrait;
@@ -566,9 +561,7 @@
     <!-- CONTENIDO DE PESTAÑAS -->
     <main class="flex-1 p-3 sm:p-5">
 
-      <!-- ========================================================= -->
-      <!-- PESTAÑA 1: LISTADO DE COTIZACIONES                        -->
-      <!-- ========================================================= -->
+      <!-- PESTAÑA 1: LISTADO DE COTIZACIONES -->
       <section id="tab-cotizaciones" class="space-y-4">
         <div class="grid grid-cols-3 gap-2">
           <div class="bg-white p-2.5 sm:p-3 rounded-2xl shadow-sm border border-slate-200/80 min-w-0">
@@ -609,9 +602,7 @@
         <div id="quotes-pagination-container"></div>
       </section>
 
-      <!-- ========================================================= -->
-      <!-- PESTAÑA 2: FORMULARIO NUEVA / EDITAR COTIZACIÓN           -->
-      <!-- ========================================================= -->
+      <!-- PESTAÑA 2: FORMULARIO NUEVA / EDITAR COTIZACIÓN -->
       <section id="tab-formulario" class="space-y-4 hidden">
         <div class="flex items-center justify-between gap-2">
           <div class="min-w-0">
@@ -795,9 +786,7 @@
         </div>
       </section>
 
-      <!-- ========================================================= -->
-      <!-- PESTAÑA 3: CATÁLOGOS (CLIENTES Y PRODUCTOS)               -->
-      <!-- ========================================================= -->
+      <!-- PESTAÑA 3: CATÁLOGOS (CLIENTES Y PRODUCTOS) -->
       <section id="tab-catalogos" class="space-y-4 hidden">
         <div class="grid grid-cols-2 bg-slate-200/80 p-1 rounded-2xl">
           <button type="button" id="subtab-btn-clientes" onclick="switchCatalogSubtab('clientes')" class="py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-900 shadow-sm transition">
@@ -875,9 +864,7 @@
         </div>
       </section>
 
-      <!-- ========================================================= -->
-      <!-- PESTAÑA 4: CONFIGURACIÓN, BANCOS Y EXPORTAR APK / HTML    -->
-      <!-- ========================================================= -->
+      <!-- PESTAÑA 4: CONFIGURACIÓN, BANCOS Y EXPORTAR APK / HTML -->
       <section id="tab-config" class="space-y-4 hidden">
 
         <form onsubmit="saveCompanyConfig(event)" class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200/80 space-y-3.5">
@@ -1046,9 +1033,7 @@
     </nav>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- MODAL RÁPIDO: CREAR CLIENTE                                           -->
-  <!-- ===================================================================== -->
+  <!-- MODAL RÁPIDO: CREAR CLIENTE -->
   <div id="modal-quick-client" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 hidden">
     <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl overflow-hidden">
       <div class="bg-slate-900 text-white px-4 py-3 flex items-center justify-between">
@@ -1084,9 +1069,7 @@
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- MODAL RÁPIDO: CREAR PRODUCTO                                          -->
-  <!-- ===================================================================== -->
+  <!-- MODAL RÁPIDO: CREAR PRODUCTO -->
   <div id="modal-quick-product" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl overflow-hidden">
       <div class="bg-slate-900 text-white px-4 py-3 flex items-center justify-between">
@@ -1110,9 +1093,7 @@
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- MODAL VISTA PREVIA & DESCARGA PDF / EXCEL INDIVIDUAL                  -->
-  <!-- ===================================================================== -->
+  <!-- MODAL VISTA PREVIA & DESCARGA PDF / EXCEL INDIVIDUAL -->
   <div id="print-modal" class="fixed inset-0 z-50 bg-slate-900/85 flex flex-col hidden">
     <div id="print-toolbar" class="no-print bg-slate-900 text-white px-3 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 border-b border-slate-700 shrink-0">
       <button type="button" onclick="closePrintModal()" class="flex items-center gap-1.5 text-xs font-semibold bg-slate-800 hover:bg-slate-700 px-3 py-2 rounded-xl">
@@ -1137,9 +1118,7 @@
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- TOAST DE NOTIFICACIÓN                                                 -->
-  <!-- ===================================================================== -->
+  <!-- TOAST DE NOTIFICACIÓN -->
   <div id="toast-box" class="no-print fixed top-16 left-1/2 -translate-x-1/2 z-50 pointer-events-none transition-all duration-300 opacity-0 -translate-y-3 max-w-[92vw]">
     <div id="toast-content" class="bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-xl flex items-center gap-2 border border-slate-700">
       <i class="fa-solid fa-circle-check text-emerald-400 shrink-0"></i>
@@ -1413,7 +1392,7 @@
     }
 
     // =========================================================================
-    // DESCARGA ROBUSTA COMPATIBLE CON CAPACITOR / APK / WEBVIEW / NAVEGADOR
+    // DESCARGA Y COMPARTIR REAL EN CAPACITOR / APK / WEBVIEW / NAVEGADOR
     // =========================================================================
     async function blobToDataUrl(blob) {
       return new Promise((resolve, reject) => {
@@ -1424,10 +1403,19 @@
       });
     }
 
+    function getCapacitorPlugins() {
+      const cap = window.Capacitor;
+      if (!cap) return {};
+      const plugins = cap.Plugins ? { ...cap.Plugins } : {};
+      if (!plugins.Filesystem && cap.Filesystem) plugins.Filesystem = cap.Filesystem;
+      if (!plugins.Share && cap.Share) plugins.Share = cap.Share;
+      return plugins;
+    }
+
     async function dispatchFileDownload(blob, filename, mimeType = "application/octet-stream") {
       const safeBlob = blob instanceof Blob ? blob : new Blob([blob], { type: mimeType });
-      const cap = window.Capacitor;
-      const plugins = (cap && cap.Plugins) || {};
+      const plugins = getCapacitorPlugins();
+      let handled = false;
 
       if (plugins.Filesystem && typeof plugins.Filesystem.writeFile === "function") {
         try {
@@ -1450,74 +1438,48 @@
               url: written.uri,
               dialogTitle: "Guardar o compartir archivo"
             });
-            return;
-          }
-          if (written && written.uri) {
-            return;
+            handled = true;
+          } else if (written && written.uri) {
+            handled = true;
           }
         } catch (e) {
+          if (e && e.name === "AbortError") return { ok: true, shared: true };
           console.warn("Capacitor Filesystem/Share fallback:", e);
         }
       }
 
-      try {
-        if (typeof File === "function" && typeof navigator.share === "function") {
-          const fileObj = new File([safeBlob], filename, { type: mimeType });
-          if (!navigator.canShare || navigator.canShare({ files: [fileObj] })) {
-            await navigator.share({
-              files: [fileObj],
-              title: filename
-            });
-            return;
-          }
-        }
-      } catch (e) {
-        if (e && e.name === "AbortError") return;
-        console.warn("navigator.share fallback:", e);
-      }
-
-      const anchorDownload = () => {
-        const url = URL.createObjectURL(safeBlob);
-        const a = document.createElement("a");
-        a.style.display = "none";
-        a.href = url;
-        a.download = filename;
-        a.rel = "noopener";
-        document.body.appendChild(a);
-        a.click();
-        setTimeout(() => {
-          if (a.parentNode) document.body.removeChild(a);
-          URL.revokeObjectURL(url);
-        }, 5000);
-      };
-
-      const dataUrlFallback = async () => {
+      if (!handled) {
         try {
-          const dataUrl = await blobToDataUrl(safeBlob);
-          const a = document.createElement("a");
-          a.style.display = "none";
-          a.href = dataUrl;
-          a.download = filename;
-          document.body.appendChild(a);
-          a.click();
-          setTimeout(() => {
-            if (a.parentNode) document.body.removeChild(a);
-          }, 2500);
-        } catch (err) {
-          console.error("Fallback dataUrl error:", err);
+          if (typeof File === "function" && typeof navigator.share === "function") {
+            const fileObj = new File([safeBlob], filename, { type: mimeType });
+            if (!navigator.canShare || navigator.canShare({ files: [fileObj] })) {
+              await navigator.share({
+                files: [fileObj],
+                title: filename
+              });
+              handled = true;
+            }
+          }
+        } catch (e) {
+          if (e && e.name === "AbortError") return { ok: true, shared: true };
+          console.warn("navigator.share fallback:", e);
         }
-      };
-
-      try {
-        anchorDownload();
-        if (safeBlob.size < 6 * 1024 * 1024) {
-          setTimeout(() => {
-            dataUrlFallback();
-          }, 600);
-        }
-      } catch (err) {
-        await dataUrlFallback();
       }
+
+      const url = URL.createObjectURL(safeBlob);
+      const a = document.createElement("a");
+      a.style.display = "none";
+      a.href = url;
+      a.download = filename;
+      a.rel = "noopener";
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => {
+        if (a.parentNode) document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }, 5000);
+
+      return { ok: true, shared: handled };
     }
 
     // =========================================================================
@@ -2260,15 +2222,18 @@
     async function triggerDownloadBlob(htmlContent, filename) {
       const mimeType = "application/vnd.ms-excel;charset=utf-8";
       const blob = new Blob(["\uFEFF" + htmlContent], { type: mimeType });
-      await dispatchFileDownload(blob, filename, mimeType);
+      return await dispatchFileDownload(blob, filename, mimeType);
     }
 
     async function exportSingleQuoteToExcel(quoteId) {
       const q = DB.cotizaciones.find(item => item.id === Number(quoteId));
       if (!q) return showToast("Cotización no encontrada", true);
       const serial = (q.numero_cotizacion || formatSerialCode(q.id)).replace(/[^a-zA-Z0-9_-]+/g, "_");
-      await triggerDownloadBlob(buildExcelHTMLForQuotes([q]), `cotizacion_${serial}.xls`);
-      showToast(`Excel de ${q.numero_cotizacion || serial} descargado`);
+      const filename = `cotizacion_${serial}.xls`;
+      const res = await triggerDownloadBlob(buildExcelHTMLForQuotes([q]), filename);
+      if (res && res.ok) {
+        showToast(res.shared ? `Compartido: ${filename}` : `Excel ${filename} listo`);
+      }
     }
 
     async function exportQuotesToExcel() {
@@ -2276,8 +2241,11 @@
         return showToast("No hay cotizaciones para exportar", true);
       }
       const sorted = [...DB.cotizaciones].sort((a, b) => a.id - b.id);
-      await triggerDownloadBlob(buildExcelHTMLForQuotes(sorted), `cotizaciones_detalladas_${getTodayISO()}.xls`);
-      showToast("Excel general descargado");
+      const filename = `cotizaciones_detalladas_${getTodayISO()}.xls`;
+      const res = await triggerDownloadBlob(buildExcelHTMLForQuotes(sorted), filename);
+      if (res && res.ok) {
+        showToast(res.shared ? `Compartido: ${filename}` : `Excel ${filename} listo`);
+      }
     }
 
     function downloadCurrentPreviewExcel() {
@@ -2710,8 +2678,9 @@
         htmlSource = htmlSource.replace(markerRegex, `/*__PRELOADED_DATA_START__*/${serializedDB}/*__PRELOADED_DATA_END__*/`);
         const blob = new Blob([htmlSource], { type: "text/html;charset=utf-8" });
         const safeName = (DB.configuraciones.nombre_mi_compania || "Cotizador").toLowerCase().replace(/[^a-z0-9]+/g, "_");
-        await dispatchFileDownload(blob, `app_${safeName}_preconfigurada.html`, "text/html;charset=utf-8");
-        showToast("App preconfigurada descargada");
+        const filename = `app_${safeName}_preconfigurada.html`;
+        const res = await dispatchFileDownload(blob, filename, "text/html;charset=utf-8");
+        if (res && res.ok) showToast(res.shared ? `Compartido: ${filename}` : `App ${filename} lista`);
       } catch (err) {
         showToast("Error al exportar", true);
       }
@@ -2719,8 +2688,9 @@
 
     async function exportBackupJSON() {
       const blob = new Blob([JSON.stringify(DB, null, 2)], { type: "application/json" });
-      await dispatchFileDownload(blob, `respaldo_cotizaciones_${getTodayISO()}.json`, "application/json");
-      showToast("Respaldo JSON descargado");
+      const filename = `respaldo_cotizaciones_${getTodayISO()}.json`;
+      const res = await dispatchFileDownload(blob, filename, "application/json");
+      if (res && res.ok) showToast(res.shared ? `Compartido: ${filename}` : `Respaldo ${filename} listo`);
     }
 
     function importBackupJSON(event) {
@@ -3008,7 +2978,7 @@
 
       try {
         if (typeof html2pdf === "function") {
-          showToast("Generando PDF tamaño carta...");
+          showToast("Generando PDF...");
 
           const imgs = Array.from(tempPaper.querySelectorAll("img"));
           await Promise.all(
@@ -3081,17 +3051,19 @@
           pdfDoc.addImage(imgData, "JPEG", offsetX, offsetY, finalW, finalH);
 
           const pdfBlob = pdfDoc.output("blob");
-          await dispatchFileDownload(pdfBlob, filename, "application/pdf");
+          const res = await dispatchFileDownload(pdfBlob, filename, "application/pdf");
 
-          showToast(`PDF ${filename} descargado`);
+          if (res && res.ok) {
+            showToast(res.shared ? `Compartido: ${filename}` : `PDF ${filename} descargado`);
+          }
         } else {
           openPrintPreview(quoteId);
           window.print();
         }
       } catch (err) {
         console.error(err);
+        showToast("No se pudo generar el PDF automáticamente", true);
         openPrintPreview(quoteId);
-        window.print();
       } finally {
         if (tempWrapper.parentNode) {
           document.body.removeChild(tempWrapper);
