@@ -23,10 +23,13 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Instalar Capacitor y generar proyecto Android
+      - name: Instalar dependencias y plugins de Capacitor
         run: |
           npm install
-          npx cap add android
+          npm install @capacitor/filesystem @capacitor/share
+          if [ ! -d "android" ]; then
+            npx cap add android
+          fi
           npx cap sync android
 
       - name: Compilar APK Debug
