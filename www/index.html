@@ -104,6 +104,21 @@
       font-weight: 600;
     }
 
+    /* Dropdown predictivo */
+    .autocomplete-dropdown {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100% + 4px);
+      z-index: 40;
+      max-height: 220px;
+      overflow-y: auto;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      box-shadow: 0 12px 24px -6px rgba(15, 23, 42, 0.18);
+    }
+
     /* Hoja de cotización */
     .quote-paper {
       font-family: Arial, Helvetica, sans-serif;
@@ -514,7 +529,7 @@
       border-radius: 9999px;
     }
   </style>
-<script src="/_aistudio-iframe.js?v=29045eb3"></script></head>
+</head>
 <body>
 
   <!-- CONTENEDOR PRINCIPAL DE LA APP -->
@@ -567,7 +582,7 @@
           <div class="flex items-center gap-2">
             <div class="relative flex-1 min-w-0">
               <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
-              <input type="text" id="search-quotes" oninput="renderQuotesList()" placeholder="Buscar cliente, RIF o Nro..." class="w-full pl-9 pr-3 py-2.5 bg-slate-100 border border-transparent focus:border-blue-500 focus:bg-white rounded-xl text-sm outline-none transition" />
+              <input type="text" id="search-quotes" oninput="onSearchQuotesInput()" placeholder="Buscar cliente, RIF o Nro..." class="w-full pl-9 pr-3 py-2.5 bg-slate-100 border border-transparent focus:border-blue-500 focus:bg-white rounded-xl text-sm outline-none transition" />
             </div>
             <button type="button" onclick="exportQuotesToExcel()" title="Descargar todas las cotizaciones en Excel" class="shrink-0 px-3 py-2.5 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white text-xs font-bold rounded-xl shadow-xs flex items-center gap-1.5 transition">
               <i class="fa-solid fa-file-excel text-sm"></i>
@@ -584,6 +599,7 @@
         </div>
 
         <div id="quotes-list-container" class="space-y-3"></div>
+        <div id="quotes-pagination-container"></div>
       </section>
 
       <!-- ========================================================= -->
@@ -621,9 +637,10 @@
           </div>
         </div>
 
+        <!-- BUSCADOR PREDICTIVO DE CLIENTE -->
         <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200/80 space-y-3">
           <div class="flex items-center justify-between gap-2">
-            <label class="text-xs font-bold text-slate-700 uppercase tracking-wide flex items-center gap-1.5">
+            <label for="q-cliente-search" class="text-xs font-bold text-slate-700 uppercase tracking-wide flex items-center gap-1.5">
               <i class="fa-solid fa-building text-blue-600"></i>
               Datos del Cliente
             </label>
@@ -632,7 +649,31 @@
             </button>
           </div>
 
-          <select id="q-cliente-id" onchange="updateClientPreview()" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-medium focus:border-blue-600 focus:bg-white outline-none"></select>
+          <input type="hidden" id="q-cliente-id" value="" />
+          <div class="relative">
+            <div class="relative flex items-center">
+              <i class="fa-solid fa-magnifying-glass absolute left-3.5 text-slate-400 text-xs pointer-events-none"></i>
+              <input
+                type="text"
+                id="q-cliente-search"
+                autocomplete="off"
+                placeholder="Escriba nombre o RIF del cliente..."
+                onfocus="openClientSuggestions()"
+                oninput="filterClientSuggestions()"
+                class="w-full pl-9 pr-16 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-medium focus:border-blue-600 focus:bg-white outline-none transition"
+              />
+              <button
+                type="button"
+                id="q-cliente-clear-btn"
+                onclick="clearSelectedClient()"
+                title="Limpiar selección de cliente"
+                class="hidden absolute right-2.5 text-xs text-slate-500 hover:text-rose-600 px-2 py-1 rounded-lg bg-slate-200/70"
+              >
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+            <div id="q-cliente-suggestions" class="autocomplete-dropdown hidden"></div>
+          </div>
 
           <div id="q-client-preview" class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs space-y-1 text-slate-700 break-words">
             <p><span class="font-bold text-slate-900">Nombre:</span> <span id="prev-cli-nombre" class="text-slate-900 font-semibold">-</span></p>
@@ -641,9 +682,10 @@
           </div>
         </div>
 
+        <!-- PRODUCTOS / SERVICIOS CON BUSCADOR PREDICTIVO -->
         <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200/80 space-y-3">
           <div class="flex items-center justify-between gap-2">
-            <label class="text-xs font-bold text-slate-700 uppercase tracking-wide flex items-center gap-1.5">
+            <label for="item-producto-search" class="text-xs font-bold text-slate-700 uppercase tracking-wide flex items-center gap-1.5">
               <i class="fa-solid fa-boxes-stacked text-blue-600"></i>
               Productos / Servicios
             </label>
@@ -660,7 +702,31 @@
               </div>
               <div class="sm:col-span-2">
                 <label class="block text-[11px] font-semibold text-slate-600 mb-0.5">Producto / Descripción *</label>
-                <select id="item-producto-id" class="w-full px-2.5 py-2 bg-white border border-slate-300 rounded-lg text-sm font-medium outline-none focus:border-blue-600"></select>
+                <input type="hidden" id="item-producto-id" value="" />
+                <div class="relative">
+                  <div class="relative flex items-center">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3 text-slate-400 text-xs pointer-events-none"></i>
+                    <input
+                      type="text"
+                      id="item-producto-search"
+                      autocomplete="off"
+                      placeholder="Escriba para buscar producto..."
+                      onfocus="openProductSuggestions()"
+                      oninput="filterProductSuggestions()"
+                      class="w-full pl-8 pr-14 py-2 bg-white border border-slate-300 rounded-lg text-sm font-medium outline-none focus:border-blue-600"
+                    />
+                    <button
+                      type="button"
+                      id="item-producto-clear-btn"
+                      onclick="clearSelectedProduct()"
+                      title="Limpiar producto"
+                      class="hidden absolute right-2 text-xs text-slate-500 hover:text-rose-600 px-1.5 py-0.5 rounded bg-slate-100"
+                    >
+                      <i class="fa-solid fa-xmark"></i>
+                    </button>
+                  </div>
+                  <div id="item-producto-suggestions" class="autocomplete-dropdown hidden"></div>
+                </div>
               </div>
             </div>
 
@@ -769,10 +835,11 @@
 
           <div class="relative">
             <i class="fa-solid fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-            <input type="text" id="search-clients" oninput="renderClientsList()" placeholder="Filtrar clientes por nombre o RIF..." class="w-full pl-9 pr-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm outline-none focus:border-blue-500" />
+            <input type="text" id="search-clients" oninput="onSearchClientsInput()" placeholder="Filtrar clientes por nombre o RIF..." class="w-full pl-9 pr-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm outline-none focus:border-blue-500" />
           </div>
 
           <div id="clients-list-container" class="space-y-2"></div>
+          <div id="clients-pagination-container"></div>
         </div>
 
         <div id="catalog-productos" class="space-y-3 hidden">
@@ -793,10 +860,11 @@
 
           <div class="relative">
             <i class="fa-solid fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-            <input type="text" id="search-products" oninput="renderProductsList()" placeholder="Buscar producto..." class="w-full pl-9 pr-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm outline-none focus:border-blue-500" />
+            <input type="text" id="search-products" oninput="onSearchProductsInput()" placeholder="Buscar producto..." class="w-full pl-9 pr-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm outline-none focus:border-blue-500" />
           </div>
 
           <div id="products-list-container" class="space-y-2"></div>
+          <div id="products-pagination-container"></div>
         </div>
       </section>
 
@@ -1204,10 +1272,16 @@
 
     const STORAGE_KEY = "setecom_cotizador_db_v1";
     const LEGACY_KEYS = ["cotizaciones_app_db_v1", "setecom_cotizador_db_v1"];
+    const PAGE_SIZE = 10;
+
     let DB = null;
     let currentQuoteFilter = "Todas";
     let currentQuoteItems = [];
     let currentPreviewQuoteId = null;
+
+    let quotesPage = 1;
+    let clientsPage = 1;
+    let productsPage = 1;
 
     function formatSerialCode(num) {
       return "COT-" + String(num).padStart(4, "0");
@@ -1328,7 +1402,125 @@
       clearTimeout(window._toastTimer);
       window._toastTimer = setTimeout(() => {
         box.classList.add("opacity-0", "-translate-y-3");
-      }, 2600);
+      }, 2800);
+    }
+
+    // =========================================================================
+    // DESCARGA ROBUSTA COMPATIBLE CON APK / WEBVIEW / NAVEGADOR
+    // =========================================================================
+    async function blobToDataUrl(blob) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(blob);
+      });
+    }
+
+    async function dispatchFileDownload(blob, filename, mimeType = "application/octet-stream") {
+      const safeBlob = blob instanceof Blob ? blob : new Blob([blob], { type: mimeType });
+
+      // 1. Intento con Web Share API de archivos si está disponible y el usuario lo prefiere en WebViews restringidos
+      const anchorDownload = () => {
+        const url = URL.createObjectURL(safeBlob);
+        const a = document.createElement("a");
+        a.style.display = "none";
+        a.href = url;
+        a.download = filename;
+        a.rel = "noopener";
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => {
+          if (a.parentNode) document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+        }, 5000);
+      };
+
+      const dataUrlFallback = async () => {
+        try {
+          const dataUrl = await blobToDataUrl(safeBlob);
+          const a = document.createElement("a");
+          a.style.display = "none";
+          a.href = dataUrl;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          setTimeout(() => {
+            if (a.parentNode) document.body.removeChild(a);
+          }, 2500);
+        } catch (err) {
+          console.error("Fallback dataUrl error:", err);
+        }
+      };
+
+      try {
+        anchorDownload();
+        // Si estamos en un WebView de Android donde <a download> no dispara descarga real,
+        // intentar dataUrl como respaldo adicional si el tamaño es manejable (< 6MB)
+        if (safeBlob.size < 6 * 1024 * 1024) {
+          setTimeout(() => {
+            dataUrlFallback();
+          }, 600);
+        }
+      } catch (err) {
+        await dataUrlFallback();
+      }
+    }
+
+    // =========================================================================
+    // PAGINACIÓN DE 10 EN 10
+    // =========================================================================
+    function buildPaginationHTML(totalItems, currentPage, pageSize, onPageChangeFnName, labelPlural) {
+      if (totalItems <= pageSize) return "";
+      const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
+      const safePage = Math.min(Math.max(1, currentPage), totalPages);
+      const startIdx = (safePage - 1) * pageSize + 1;
+      const endIdx = Math.min(totalItems, safePage * pageSize);
+
+      return `
+        <div class="bg-white px-3.5 py-2.5 rounded-2xl border border-slate-200/80 shadow-xs flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span class="text-slate-600 font-medium">
+            Mostrando <b>${startIdx}–${endIdx}</b> de <b>${totalItems}</b> ${escapeHTML(labelPlural)}
+          </span>
+          <div class="flex items-center gap-1.5">
+            <button
+              type="button"
+              onclick="${onPageChangeFnName}(${safePage - 1})"
+              ${safePage <= 1 ? "disabled" : ""}
+              class="px-3 py-1.5 rounded-xl font-bold border transition ${safePage <= 1 ? "bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed" : "bg-slate-900 text-white border-slate-900 hover:bg-slate-800"}"
+            >
+              <i class="fa-solid fa-chevron-left"></i> Ant.
+            </button>
+            <span class="px-2.5 py-1 rounded-xl bg-blue-50 text-blue-800 font-extrabold border border-blue-200">
+              ${safePage} / ${totalPages}
+            </span>
+            <button
+              type="button"
+              onclick="${onPageChangeFnName}(${safePage + 1})"
+              ${safePage >= totalPages ? "disabled" : ""}
+              class="px-3 py-1.5 rounded-xl font-bold border transition ${safePage >= totalPages ? "bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed" : "bg-slate-900 text-white border-slate-900 hover:bg-slate-800"}"
+            >
+              Sig. <i class="fa-solid fa-chevron-right"></i>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function goToQuotesPage(page) {
+      quotesPage = page;
+      renderQuotesList();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function goToClientsPage(page) {
+      clientsPage = page;
+      renderClientsList();
+    }
+
+    function goToProductsPage(page) {
+      productsPage = page;
+      renderProductsList();
     }
 
     function openModal(id) {
@@ -1378,10 +1570,16 @@
     }
 
     // =========================================================================
-    // LISTADO DE COTIZACIONES + EXPORTACIÓN INDIVIDUAL (EXCEL Y PDF)
+    // LISTADO DE COTIZACIONES + PAGINADOR 10 EN 10 + EXCEL / PDF
     // =========================================================================
+    function onSearchQuotesInput() {
+      quotesPage = 1;
+      renderQuotesList();
+    }
+
     function setQuoteFilter(status) {
       currentQuoteFilter = status;
+      quotesPage = 1;
       document.querySelectorAll(".filter-chip").forEach(btn => {
         btn.className = btn.dataset.filter === status
           ? "filter-chip shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 text-white"
@@ -1392,6 +1590,7 @@
 
     function renderQuotesList() {
       const container = document.getElementById("quotes-list-container");
+      const paginationEl = document.getElementById("quotes-pagination-container");
       const search = (document.getElementById("search-quotes").value || "").toLowerCase().trim();
 
       const openQuotes = DB.cotizaciones.filter(q => q.estatus === "Abierta");
@@ -1422,10 +1621,16 @@
             <p class="text-xs text-slate-500 mt-1">Pulsa "+ Cotizar" para crear un registro.</p>
           </div>
         `;
+        paginationEl.innerHTML = "";
         return;
       }
 
-      container.innerHTML = filtered.map(q => {
+      const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+      if (quotesPage > totalPages) quotesPage = totalPages;
+      const startIdx = (quotesPage - 1) * PAGE_SIZE;
+      const pageItems = filtered.slice(startIdx, startIdx + PAGE_SIZE);
+
+      container.innerHTML = pageItems.map(q => {
         const cli = DB.clientes.find(c => c.id === Number(q.cliente_id));
         const cliName = cli ? escapeHTML(cli.nombre_empresa) : "Cliente Eliminado";
         const cliRif = cli ? escapeHTML(cli.rif) : "";
@@ -1478,6 +1683,8 @@
           </div>
         `;
       }).join("");
+
+      paginationEl.innerHTML = buildPaginationHTML(filtered.length, quotesPage, PAGE_SIZE, "goToQuotesPage", "cotizaciones");
     }
 
     function quickChangeQuoteStatus(id, newStatus) {
@@ -1513,19 +1720,182 @@
     }
 
     // =========================================================================
-    // FORMULARIO NUEVA / EDITAR COTIZACIÓN
+    // BUSCADORES PREDICTIVOS (CLIENTES Y PRODUCTOS) + FORMULARIO COTIZACIÓN
     // =========================================================================
-    function populateFormSelects(selectedClientId = "", selectedProductId = "", selectedBankId = "") {
-      const cliSelect = document.getElementById("q-cliente-id");
-      cliSelect.innerHTML = `<option value="">-- Seleccione un cliente --</option>` +
-        DB.clientes.map(c => `<option value="${c.id}">${escapeHTML(c.nombre_empresa)} (${escapeHTML(c.rif)})</option>`).join("");
-      if (selectedClientId) cliSelect.value = String(selectedClientId);
-      updateClientPreview();
+    function setClientSelection(clientId) {
+      const idInput = document.getElementById("q-cliente-id");
+      const searchInput = document.getElementById("q-cliente-search");
+      const clearBtn = document.getElementById("q-cliente-clear-btn");
+      const cli = DB.clientes.find(c => c.id === Number(clientId));
 
-      const prodSelect = document.getElementById("item-producto-id");
-      prodSelect.innerHTML = `<option value="">-- Seleccione producto --</option>` +
-        DB.productos.map(p => `<option value="${p.id}">${escapeHTML(p.nombre_producto)}</option>`).join("");
-      if (selectedProductId) prodSelect.value = String(selectedProductId);
+      if (cli) {
+        idInput.value = String(cli.id);
+        searchInput.value = `${cli.nombre_empresa} (${cli.rif})`;
+        clearBtn.classList.remove("hidden");
+      } else {
+        idInput.value = "";
+        searchInput.value = "";
+        clearBtn.classList.add("hidden");
+      }
+      hideClientSuggestions();
+      updateClientPreview();
+    }
+
+    function clearSelectedClient() {
+      setClientSelection("");
+      document.getElementById("q-cliente-search").focus();
+      filterClientSuggestions();
+    }
+
+    function openClientSuggestions() {
+      filterClientSuggestions();
+    }
+
+    function hideClientSuggestions() {
+      const box = document.getElementById("q-cliente-suggestions");
+      if (box) box.classList.add("hidden");
+    }
+
+    function filterClientSuggestions() {
+      const inputEl = document.getElementById("q-cliente-search");
+      const idInput = document.getElementById("q-cliente-id");
+      const clearBtn = document.getElementById("q-cliente-clear-btn");
+      const box = document.getElementById("q-cliente-suggestions");
+
+      const query = (inputEl.value || "").toLowerCase().trim();
+      if (query) clearBtn.classList.remove("hidden");
+      else if (!idInput.value) clearBtn.classList.add("hidden");
+
+      // Si el usuario edita el texto y ya no coincide con el cliente seleccionado, limpiamos el ID
+      if (idInput.value) {
+        const currentCli = DB.clientes.find(c => c.id === Number(idInput.value));
+        const expectedLabel = currentCli ? `${currentCli.nombre_empresa} (${currentCli.rif})` : "";
+        if (inputEl.value.trim() !== expectedLabel) {
+          idInput.value = "";
+          updateClientPreview();
+        }
+      }
+
+      const matches = DB.clientes.filter(c => {
+        if (!query) return true;
+        return (
+          String(c.nombre_empresa || "").toLowerCase().includes(query) ||
+          String(c.rif || "").toLowerCase().includes(query) ||
+          String(c.direccion || "").toLowerCase().includes(query)
+        );
+      });
+
+      if (matches.length === 0) {
+        box.innerHTML = `<div class="px-3.5 py-3 text-xs text-slate-500">Sin coincidencias. Puedes crearlo con <b>+ Nuevo Cliente</b>.</div>`;
+        box.classList.remove("hidden");
+        return;
+      }
+
+      box.innerHTML = matches.slice(0, 15).map(c => `
+        <button
+          type="button"
+          onmousedown="event.preventDefault(); setClientSelection(${c.id});"
+          class="w-full text-left px-3.5 py-2.5 hover:bg-blue-50 border-b border-slate-100 last:border-b-0 flex flex-col gap-0.5 transition"
+        >
+          <span class="text-xs font-bold text-slate-900">${escapeHTML(c.nombre_empresa)}</span>
+          <span class="text-[11px] font-semibold text-blue-700">${escapeHTML(c.rif)} • <span class="text-slate-500 font-normal">${escapeHTML(c.direccion)}</span></span>
+        </button>
+      `).join("");
+      box.classList.remove("hidden");
+    }
+
+    function setProductSelection(productId) {
+      const idInput = document.getElementById("item-producto-id");
+      const searchInput = document.getElementById("item-producto-search");
+      const clearBtn = document.getElementById("item-producto-clear-btn");
+      const prod = DB.productos.find(p => p.id === Number(productId));
+
+      if (prod) {
+        idInput.value = String(prod.id);
+        searchInput.value = prod.nombre_producto;
+        clearBtn.classList.remove("hidden");
+      } else {
+        idInput.value = "";
+        searchInput.value = "";
+        clearBtn.classList.add("hidden");
+      }
+      hideProductSuggestions();
+    }
+
+    function clearSelectedProduct() {
+      setProductSelection("");
+      document.getElementById("item-producto-search").focus();
+      filterProductSuggestions();
+    }
+
+    function openProductSuggestions() {
+      filterProductSuggestions();
+    }
+
+    function hideProductSuggestions() {
+      const box = document.getElementById("item-producto-suggestions");
+      if (box) box.classList.add("hidden");
+    }
+
+    function filterProductSuggestions() {
+      const inputEl = document.getElementById("item-producto-search");
+      const idInput = document.getElementById("item-producto-id");
+      const clearBtn = document.getElementById("item-producto-clear-btn");
+      const box = document.getElementById("item-producto-suggestions");
+
+      const query = (inputEl.value || "").toLowerCase().trim();
+      if (query) clearBtn.classList.remove("hidden");
+      else if (!idInput.value) clearBtn.classList.add("hidden");
+
+      if (idInput.value) {
+        const currentProd = DB.productos.find(p => p.id === Number(idInput.value));
+        const expectedLabel = currentProd ? currentProd.nombre_producto : "";
+        if (inputEl.value.trim() !== expectedLabel) {
+          idInput.value = "";
+        }
+      }
+
+      const matches = DB.productos.filter(p => {
+        if (!query) return true;
+        return String(p.nombre_producto || "").toLowerCase().includes(query);
+      });
+
+      if (matches.length === 0) {
+        box.innerHTML = `<div class="px-3.5 py-3 text-xs text-slate-500">Sin coincidencias. Puedes crearlo con <b>+ Crear Producto</b>.</div>`;
+        box.classList.remove("hidden");
+        return;
+      }
+
+      box.innerHTML = matches.slice(0, 15).map(p => `
+        <button
+          type="button"
+          onmousedown="event.preventDefault(); setProductSelection(${p.id});"
+          class="w-full text-left px-3.5 py-2 hover:bg-emerald-50 border-b border-slate-100 last:border-b-0 flex items-center justify-between gap-2 transition"
+        >
+          <span class="text-xs font-bold text-slate-900">${escapeHTML(p.nombre_producto)}</span>
+          <span class="text-[10px] font-semibold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded">#${p.id}</span>
+        </button>
+      `).join("");
+      box.classList.remove("hidden");
+    }
+
+    document.addEventListener("click", (e) => {
+      const cliSearch = document.getElementById("q-cliente-search");
+      const cliDrop = document.getElementById("q-cliente-suggestions");
+      if (cliSearch && cliDrop && !cliSearch.contains(e.target) && !cliDrop.contains(e.target)) {
+        hideClientSuggestions();
+      }
+
+      const prodSearch = document.getElementById("item-producto-search");
+      const prodDrop = document.getElementById("item-producto-suggestions");
+      if (prodSearch && prodDrop && !prodSearch.contains(e.target) && !prodDrop.contains(e.target)) {
+        hideProductSuggestions();
+      }
+    });
+
+    function populateFormSelects(selectedClientId = "", selectedProductId = "", selectedBankId = "") {
+      setClientSelection(selectedClientId);
+      setProductSelection(selectedProductId);
 
       const activeBanks = DB.datos_bancarios.filter(b => b.datos_bancarios_estatus === "Activo");
       const bankSelect = document.getElementById("q-banco-id");
@@ -1596,13 +1966,22 @@
     }
 
     function addItemToCurrentQuote() {
-      const prodId = Number(document.getElementById("item-producto-id").value);
+      let prodId = Number(document.getElementById("item-producto-id").value);
+      const typedProd = (document.getElementById("item-producto-search").value || "").trim().toLowerCase();
+      if (!prodId && typedProd) {
+        const exactMatch = DB.productos.find(p => String(p.nombre_producto || "").toLowerCase() === typedProd);
+        if (exactMatch) {
+          prodId = exactMatch.id;
+          setProductSelection(exactMatch.id);
+        }
+      }
+
       const tipo = document.getElementById("item-tipo").value.trim();
       const cantidad = parseFloat(document.getElementById("item-cantidad").value);
       const unidad = document.getElementById("item-medida").value;
       const precio = parseFloat(document.getElementById("item-precio").value);
 
-      if (!prodId) return showToast("Seleccione o cree un producto primero", true);
+      if (!prodId) return showToast("Escriba y seleccione un producto de la lista", true);
       if (isNaN(cantidad) || cantidad <= 0) return showToast("Ingrese una cantidad válida", true);
       if (isNaN(precio) || precio < 0) return showToast("Ingrese un precio unitario válido", true);
 
@@ -1616,6 +1995,7 @@
       });
 
       document.getElementById("item-tipo").value = "";
+      setProductSelection("");
       document.getElementById("item-cantidad").value = "1";
       document.getElementById("item-precio").value = "";
       calcCurrentItemSubtotal();
@@ -1670,13 +2050,26 @@
 
     function saveQuote(openPdfAfter) {
       const numeroCot = document.getElementById("q-numero").value.trim();
-      const clienteId = Number(document.getElementById("q-cliente-id").value);
+      let clienteId = Number(document.getElementById("q-cliente-id").value);
+      const typedCli = (document.getElementById("q-cliente-search").value || "").trim().toLowerCase();
+      if (!clienteId && typedCli) {
+        const matchCli = DB.clientes.find(c =>
+          `${c.nombre_empresa} (${c.rif})`.toLowerCase() === typedCli ||
+          String(c.nombre_empresa || "").toLowerCase() === typedCli ||
+          String(c.rif || "").toLowerCase() === typedCli
+        );
+        if (matchCli) {
+          clienteId = matchCli.id;
+          setClientSelection(matchCli.id);
+        }
+      }
+
       const fecha = document.getElementById("q-fecha").value;
       const estatus = document.getElementById("q-estatus").value;
       const bancoId = Number(document.getElementById("q-banco-id").value);
 
       if (!numeroCot) return showToast("Ingrese o confirme el Nro. de Cotización", true);
-      if (!clienteId) return showToast("Debe seleccionar un cliente", true);
+      if (!clienteId) return showToast("Busque y seleccione un cliente válido", true);
       if (currentQuoteItems.length === 0) return showToast("Agregue al menos un producto", true);
 
       const totalUsd = Number(currentQuoteItems.reduce((acc, it) => acc + (Number(it.sub_total_usd) || 0), 0).toFixed(2));
@@ -1714,6 +2107,7 @@
       }
 
       saveDB();
+      quotesPage = 1;
       showToast(`Cotización ${numeroCot} guardada`);
       switchTab("cotizaciones");
       if (openPdfAfter) openPrintPreview(savedId);
@@ -1811,32 +2205,26 @@
       `;
     }
 
-    function triggerDownloadBlob(htmlContent, filename) {
-      const blob = new Blob(["\uFEFF" + htmlContent], { type: "application/vnd.ms-excel;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    async function triggerDownloadBlob(htmlContent, filename) {
+      const mimeType = "application/vnd.ms-excel;charset=utf-8";
+      const blob = new Blob(["\uFEFF" + htmlContent], { type: mimeType });
+      await dispatchFileDownload(blob, filename, mimeType);
     }
 
-    function exportSingleQuoteToExcel(quoteId) {
+    async function exportSingleQuoteToExcel(quoteId) {
       const q = DB.cotizaciones.find(item => item.id === Number(quoteId));
       if (!q) return showToast("Cotización no encontrada", true);
       const serial = (q.numero_cotizacion || formatSerialCode(q.id)).replace(/[^a-zA-Z0-9_-]+/g, "_");
-      triggerDownloadBlob(buildExcelHTMLForQuotes([q]), `cotizacion_${serial}.xls`);
+      await triggerDownloadBlob(buildExcelHTMLForQuotes([q]), `cotizacion_${serial}.xls`);
       showToast(`Excel de ${q.numero_cotizacion || serial} descargado`);
     }
 
-    function exportQuotesToExcel() {
+    async function exportQuotesToExcel() {
       if (!DB.cotizaciones || DB.cotizaciones.length === 0) {
         return showToast("No hay cotizaciones para exportar", true);
       }
       const sorted = [...DB.cotizaciones].sort((a, b) => a.id - b.id);
-      triggerDownloadBlob(buildExcelHTMLForQuotes(sorted), `cotizaciones_detalladas_${getTodayISO()}.xls`);
+      await triggerDownloadBlob(buildExcelHTMLForQuotes(sorted), `cotizaciones_detalladas_${getTodayISO()}.xls`);
       showToast("Excel general descargado");
     }
 
@@ -1846,7 +2234,7 @@
     }
 
     // =========================================================================
-    // MODALES RÁPIDOS Y CATÁLOGOS
+    // MODALES RÁPIDOS Y CATÁLOGOS + PAGINACIÓN 10 EN 10
     // =========================================================================
     function openQuickClientModal() {
       ["qc-nombre", "qc-rif", "qc-direccion", "qc-correo"].forEach(id => (document.getElementById(id).value = ""));
@@ -1902,6 +2290,7 @@
       } else {
         const nextId = DB.clientes.length > 0 ? Math.max(...DB.clientes.map(c => c.id)) + 1 : 1;
         DB.clientes.push({ id: nextId, nombre_empresa: nombre, rif, direccion, correo });
+        clientsPage = 1;
         showToast("Cliente registrado");
       }
       saveDB();
@@ -1937,18 +2326,30 @@
       showToast("Cliente eliminado");
     }
 
+    function onSearchClientsInput() {
+      clientsPage = 1;
+      renderClientsList();
+    }
+
     function renderClientsList() {
       document.getElementById("count-clientes").textContent = DB.clientes.length;
       const search = (document.getElementById("search-clients").value || "").toLowerCase().trim();
       const container = document.getElementById("clients-list-container");
+      const paginationEl = document.getElementById("clients-pagination-container");
       const list = DB.clientes.filter(c => c.nombre_empresa.toLowerCase().includes(search) || c.rif.toLowerCase().includes(search));
 
       if (list.length === 0) {
         container.innerHTML = `<div class="bg-white p-6 rounded-2xl text-center text-xs text-slate-400 border border-slate-200">No se encontraron clientes.</div>`;
+        paginationEl.innerHTML = "";
         return;
       }
 
-      container.innerHTML = list.map(c => `
+      const totalPages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+      if (clientsPage > totalPages) clientsPage = totalPages;
+      const startIdx = (clientsPage - 1) * PAGE_SIZE;
+      const pageItems = list.slice(startIdx, startIdx + PAGE_SIZE);
+
+      container.innerHTML = pageItems.map(c => `
         <div class="bg-white p-3.5 rounded-2xl border border-slate-200/80 shadow-xs flex items-center justify-between gap-3">
           <div class="min-w-0">
             <h4 class="font-bold text-slate-900 text-sm truncate">${escapeHTML(c.nombre_empresa)}</h4>
@@ -1966,6 +2367,8 @@
           </div>
         </div>
       `).join("");
+
+      paginationEl.innerHTML = buildPaginationHTML(list.length, clientsPage, PAGE_SIZE, "goToClientsPage", "clientes");
     }
 
     function handleSaveProductForm(e) {
@@ -1980,6 +2383,7 @@
       } else {
         const nextId = DB.productos.length > 0 ? Math.max(...DB.productos.map(p => p.id)) + 1 : 1;
         DB.productos.push({ id: nextId, nombre_producto: nombre });
+        productsPage = 1;
         showToast("Producto registrado");
       }
       saveDB();
@@ -2011,18 +2415,30 @@
       showToast("Producto eliminado");
     }
 
+    function onSearchProductsInput() {
+      productsPage = 1;
+      renderProductsList();
+    }
+
     function renderProductsList() {
       document.getElementById("count-productos").textContent = DB.productos.length;
       const search = (document.getElementById("search-products").value || "").toLowerCase().trim();
       const container = document.getElementById("products-list-container");
+      const paginationEl = document.getElementById("products-pagination-container");
       const list = DB.productos.filter(p => p.nombre_producto.toLowerCase().includes(search));
 
       if (list.length === 0) {
         container.innerHTML = `<div class="bg-white p-6 rounded-2xl text-center text-xs text-slate-400 border border-slate-200">No se encontraron productos.</div>`;
+        paginationEl.innerHTML = "";
         return;
       }
 
-      container.innerHTML = list.map(p => `
+      const totalPages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+      if (productsPage > totalPages) productsPage = totalPages;
+      const startIdx = (productsPage - 1) * PAGE_SIZE;
+      const pageItems = list.slice(startIdx, startIdx + PAGE_SIZE);
+
+      container.innerHTML = pageItems.map(p => `
         <div class="bg-white p-3.5 rounded-2xl border border-slate-200/80 shadow-xs flex items-center justify-between gap-3">
           <div class="flex items-center gap-2.5 min-w-0">
             <span class="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-700 font-bold text-xs flex items-center justify-center shrink-0">#${p.id}</span>
@@ -2038,6 +2454,8 @@
           </div>
         </div>
       `).join("");
+
+      paginationEl.innerHTML = buildPaginationHTML(list.length, productsPage, PAGE_SIZE, "goToProductsPage", "productos");
     }
 
     // =========================================================================
@@ -2231,7 +2649,7 @@
       }).join("");
     }
 
-    function exportPreconfiguredApp() {
+    async function exportPreconfiguredApp() {
       try {
         let htmlSource = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
         const serializedDB = JSON.stringify(DB, null, 2);
@@ -2239,31 +2657,17 @@
         if (!markerRegex.test(htmlSource)) return showToast("No se pudo empaquetar", true);
         htmlSource = htmlSource.replace(markerRegex, `/*__PRELOADED_DATA_START__*/${serializedDB}/*__PRELOADED_DATA_END__*/`);
         const blob = new Blob([htmlSource], { type: "text/html;charset=utf-8" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
         const safeName = (DB.configuraciones.nombre_mi_compania || "Cotizador").toLowerCase().replace(/[^a-z0-9]+/g, "_");
-        a.href = url;
-        a.download = `app_${safeName}_preconfigurada.html`;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
+        await dispatchFileDownload(blob, `app_${safeName}_preconfigurada.html`, "text/html;charset=utf-8");
         showToast("App preconfigurada descargada");
       } catch (err) {
         showToast("Error al exportar", true);
       }
     }
 
-    function exportBackupJSON() {
+    async function exportBackupJSON() {
       const blob = new Blob([JSON.stringify(DB, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `respaldo_cotizaciones_${getTodayISO()}.json`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
+      await dispatchFileDownload(blob, `respaldo_cotizaciones_${getTodayISO()}.json`, "application/json");
       showToast("Respaldo JSON descargado");
     }
 
@@ -2520,7 +2924,6 @@
       const serial = (q.numero_cotizacion || formatSerialCode(q.id)).replace(/[^a-zA-Z0-9_-]+/g, "_");
       const filename = `cotizacion_${serial}.pdf`;
 
-      // Carta real en puntos: 612pt x 792pt; margen de 24pt por lado => ancho útil 564pt
       const LETTER_WIDTH_PT = 612;
       const LETTER_HEIGHT_PT = 792;
       const MARGIN_PT = 24;
@@ -2554,7 +2957,6 @@
         if (typeof html2pdf === "function") {
           showToast("Generando PDF tamaño carta...");
 
-          // Convertir logos a PNG rasterizado para que html2canvas los dibuje completos y sin recorte
           const imgs = Array.from(tempPaper.querySelectorAll("img"));
           await Promise.all(
             imgs.map(async imgEl => {
@@ -2623,7 +3025,10 @@
           }
           pdfDoc.setPage(1);
           pdfDoc.addImage(imgData, "JPEG", offsetX, MARGIN_PT, finalW, finalH);
-          pdfDoc.save(filename);
+
+          // Generar Blob en vez de confiar solo en pdfDoc.save() para mayor compatibilidad en APK/WebView
+          const pdfBlob = pdfDoc.output("blob");
+          await dispatchFileDownload(pdfBlob, filename, "application/pdf");
 
           showToast(`PDF ${filename} descargado`);
         } else {
