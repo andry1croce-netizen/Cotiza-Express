@@ -545,7 +545,7 @@
           <h1 id="header-company-name" class="font-bold text-sm sm:text-base leading-tight truncate">Setecom Telecomunicaciones C.A.</h1>
           <p class="text-[11px] text-slate-300 flex items-center gap-1.5">
             <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span>
-            Cotizador Offline • PDF &amp; Excel
+            Cotizador Offline • PDF & Excel
           </p>
         </div>
       </div>
@@ -1385,10 +1385,10 @@
     function escapeHTML(str) {
       if (str === null || str === undefined) return "";
       return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+        .replace(/&/g, "&")
+        .replace(/</g, "<")
+        .replace(/>/g, ">")
+        .replace(/"/g, """);
     }
 
     function showToast(msg, isError = false) {
@@ -1406,7 +1406,7 @@
     }
 
     // =========================================================================
-    // DESCARGA ROBUSTA COMPATIBLE CON APK / WEBVIEW / NAVEGADOR
+    // DESCARGA ROBUSTA COMPATIBLE CON CAPACITOR APK / WEBVIEW / NAVEGADOR
     // =========================================================================
     async function blobToDataUrl(blob) {
       return new Promise((resolve, reject) => {
@@ -1419,52 +1419,65 @@
 
     async function dispatchFileDownload(blob, filename, mimeType = "application/octet-stream") {
       const safeBlob = blob instanceof Blob ? blob : new Blob([blob], { type: mimeType });
+      const cap = window.Capacitor;
+      const isNative = Boolean(cap && typeof cap.isNativePlatform === "function" && cap.isNativePlatform());
+      const plugins = (cap && cap.Plugins) || {};
 
-      // 1. Intento con Web Share API de archivos si está disponible y el usuario lo prefiere en WebViews restringidos
-      const anchorDownload = () => {
-        const url = URL.createObjectURL(safeBlob);
-        const a = document.createElement("a");
-        a.style.display = "none";
-        a.href = url;
-        a.download = filename;
-        a.rel = "noopener";
-        document.body.appendChild(a);
-        a.click();
-        setTimeout(() => {
-          if (a.parentNode) document.body.removeChild(a);
-          URL.revokeObjectURL(url);
-        }, 5000);
-      };
-
-      const dataUrlFallback = async () => {
+      // 1. Intentar con @capacitor/filesystem + @capacitor/share en el APK
+      if (isNative && plugins.Filesystem) {
         try {
-          const dataUrl = await blobToDataUrl(safeBlob);
-          const a = document.createElement("a");
-          a.style.display = "none";
-          a.href = dataUrl;
-          a.download = filename;
-          document.body.appendChild(a);
-          a.click();
-          setTimeout(() => {
-            if (a.parentNode) document.body.removeChild(a);
-          }, 2500);
-        } catch (err) {
-          console.error("Fallback dataUrl error:", err);
-        }
-      };
+          const base64Full = await blobToDataUrl(safeBlob);
+          const base64Data = String(base64Full).split(",")[1] || "";
+          const folder = plugins.Filesystem.Directory ? plugins.Filesystem.Directory.Documents : "DOCUMENTS";
+          const filePath = `Cotizaciones/${filename}`;
 
-      try {
-        anchorDownload();
-        // Si estamos en un WebView de Android donde <a download> no dispara descarga real,
-        // intentar dataUrl como respaldo adicional si el tamaño es manejable (< 6MB)
-        if (safeBlob.size < 6 * 1024 * 1024) {
-          setTimeout(() => {
-            dataUrlFallback();
-          }, 600);
+          const writeRes = await plugins.Filesystem.writeFile({
+            path: filePath,
+            data: base64Data,
+            directory: folder,
+            recursive: true
+          });
+
+          if (plugins.Share && writeRes && writeRes.uri) {
+            await plugins.Share.share({
+              title: filename,
+              text: filename,
+              url: writeRes.uri,
+              dialogTitle: "Guardar o compartir archivo"
+            });
+          }
+          return;
+        } catch (nativeErr) {
+          console.warn("Filesystem/Share no disponible o cancelado:", nativeErr);
         }
-      } catch (err) {
-        await dataUrlFallback();
       }
+
+      // 2. Intentar Web Share API con archivos (funciona en varios WebViews modernos)
+      try {
+        if (typeof File === "function" && navigator.canShare) {
+          const fileObj = new File([safeBlob], filename, { type: mimeType });
+          if (navigator.canShare({ files: [fileObj] }) && typeof navigator.share === "function") {
+            await navigator.share({ files: [fileObj], title: filename });
+            return;
+          }
+        }
+      } catch (shareErr) {
+        console.warn("navigator.share no completado:", shareErr);
+      }
+
+      // 3. Respaldo estándar en navegador o WebView con DownloadListener
+      const url = URL.createObjectURL(safeBlob);
+      const a = document.createElement("a");
+      a.style.display = "none";
+      a.href = url;
+      a.download = filename;
+      a.rel = "noopener";
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => {
+        if (a.parentNode) document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }, 5000);
     }
 
     // =========================================================================
@@ -1766,7 +1779,6 @@
       if (query) clearBtn.classList.remove("hidden");
       else if (!idInput.value) clearBtn.classList.add("hidden");
 
-      // Si el usuario edita el texto y ya no coincide con el cliente seleccionado, limpiamos el ID
       if (idInput.value) {
         const currentCli = DB.clientes.find(c => c.id === Number(idInput.value));
         const expectedLabel = currentCli ? `${currentCli.nombre_empresa} (${currentCli.rif})` : "";
@@ -2741,12 +2753,12 @@
         } else {
           tableRowsHTML += `
             <tr>
-              <td class="quote-grid-cell">&nbsp;</td>
-              <td class="quote-grid-cell">&nbsp;</td>
-              <td class="quote-grid-cell">&nbsp;</td>
-              <td class="quote-grid-cell">&nbsp;</td>
-              <td class="quote-grid-cell">&nbsp;</td>
-              <td class="quote-grid-cell">&nbsp;</td>
+              <td class="quote-grid-cell"> </td>
+              <td class="quote-grid-cell"> </td>
+              <td class="quote-grid-cell"> </td>
+              <td class="quote-grid-cell"> </td>
+              <td class="quote-grid-cell"> </td>
+              <td class="quote-grid-cell"> </td>
             </tr>
           `;
         }
@@ -3026,7 +3038,6 @@
           pdfDoc.setPage(1);
           pdfDoc.addImage(imgData, "JPEG", offsetX, MARGIN_PT, finalW, finalH);
 
-          // Generar Blob en vez de confiar solo en pdfDoc.save() para mayor compatibilidad en APK/WebView
           const pdfBlob = pdfDoc.output("blob");
           await dispatchFileDownload(pdfBlob, filename, "application/pdf");
 
