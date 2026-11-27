@@ -64,6 +64,7 @@
       padding-bottom: calc(112px + var(--safe-bottom) + var(--nav-lift));
     }
 
+    /* Barra inferior flotante tipo pill bien separada de gestos/botones del sistema */
     .mobile-bottom-nav {
       position: fixed;
       left: 12px;
@@ -103,6 +104,7 @@
       font-weight: 600;
     }
 
+    /* Dropdown predictivo */
     .autocomplete-dropdown {
       position: absolute;
       left: 0;
@@ -117,6 +119,7 @@
       box-shadow: 0 12px 24px -6px rgba(15, 23, 42, 0.18);
     }
 
+    /* Hoja de cotización */
     .quote-paper {
       font-family: Arial, Helvetica, sans-serif;
       background: #ffffff;
@@ -124,7 +127,7 @@
       width: 100%;
       max-width: 816px;
       margin: 0 auto;
-      padding: 20px 26px;
+      padding: 24px 28px;
       border-radius: 12px;
       box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.2);
     }
@@ -134,12 +137,12 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
     .quote-logo-box {
-      width: 110px;
-      height: 88px;
+      width: 115px;
+      height: 96px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -157,8 +160,8 @@
       min-width: 0;
       text-align: center;
       padding: 0 6px;
-      font-size: 12px;
-      line-height: 1.3;
+      font-size: 12.5px;
+      line-height: 1.35;
       color: #0f172a;
       word-break: break-word;
     }
@@ -168,7 +171,7 @@
       justify-content: space-between;
       align-items: flex-start;
       gap: 14px;
-      margin-bottom: 10px;
+      margin-bottom: 14px;
     }
 
     .quote-client-col {
@@ -182,58 +185,53 @@
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      font-size: 11.5px;
+      font-size: 12px;
       padding-top: 2px;
       text-align: right;
     }
 
-    .quote-summary-row {
+    .quote-totals-row {
       display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 14px;
+      justify-content: flex-end;
       margin-top: 0;
     }
 
     .quote-totals-box-wrap {
       display: flex;
-      width: 30%;
-      min-width: 165px;
-      flex-shrink: 0;
+      width: 32%;
+      min-width: 170px;
     }
 
     .quote-total-box {
-      border: 2px solid #000000;
+      border: 2.2px solid #000000;
       padding: 3px 8px;
       font-weight: 700;
-      font-size: 13px;
+      font-size: 13.5px;
       text-align: right;
       white-space: nowrap;
-      background: #ffffff;
     }
 
     .quote-total-empty {
-      border-left: 2px solid #000000;
-      border-right: 2px solid #000000;
+      border-left: 2.2px solid #000000;
+      border-right: 2.2px solid #000000;
       border-bottom: 1.5px solid #000000;
-      height: 17px;
-      background: #ffffff;
+      height: 20px;
     }
 
     .quote-total-empty:last-child {
-      border-bottom: 2px solid #000000;
+      border-bottom: 2.2px solid #000000;
     }
 
     .client-line-row {
       display: flex;
       align-items: flex-start;
-      margin-bottom: 5px;
-      font-size: 11.5px;
-      line-height: 1.3;
+      margin-bottom: 6px;
+      font-size: 12px;
+      line-height: 1.35;
     }
 
     .client-line-label {
-      width: 66px;
+      width: 68px;
       flex-shrink: 0;
       font-weight: 700;
       color: #0f172a;
@@ -245,7 +243,7 @@
       min-width: 0;
       border-bottom: 1.5px solid #000000;
       padding: 0 4px 2px 4px;
-      min-height: 18px;
+      min-height: 19px;
       font-weight: 500;
       color: #111827;
       word-break: break-word;
@@ -255,10 +253,10 @@
       border: 1.5px solid #1e293b;
       border-radius: 10px;
       background-color: #f8fafc;
-      padding: 7px 11px;
-      flex: 1;
-      min-width: 0;
-      margin-top: 4px;
+      padding: 8px 12px;
+      max-width: 72%;
+      margin-top: -28px;
+      margin-bottom: 10px;
       box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
@@ -267,20 +265,20 @@
     .bank-card-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 3px 10px;
-      font-size: 11px;
+      gap: 4px 12px;
+      font-size: 11.5px;
       color: #0f172a;
     }
 
     .bank-card-header {
-      font-size: 9.5px;
+      font-size: 10px;
       font-weight: 800;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
       color: #334155;
       border-bottom: 1px solid #cbd5e1;
-      padding-bottom: 2px;
-      margin-bottom: 5px;
+      padding-bottom: 3px;
+      margin-bottom: 6px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -289,16 +287,15 @@
     }
 
     .conditions-box {
-      border: 2px solid #000000;
+      border: 2.2px solid #000000;
       border-radius: 12px;
-      padding: 6px 12px;
+      padding: 8px 14px;
       text-align: center;
-      font-size: 11px;
-      line-height: 1.3;
+      font-size: 12px;
+      line-height: 1.35;
       color: #1e293b;
-      margin: 8px 0 0 0;
+      margin: 12px 0 0 0;
       width: 100%;
-      background: #ffffff;
       word-break: break-word;
     }
 
@@ -306,7 +303,7 @@
       display: flex;
       justify-content: space-between;
       gap: 36px;
-      margin-top: 22px;
+      margin-top: 34px;
       width: 100%;
     }
 
@@ -335,22 +332,22 @@
 
     .quote-grid-col-header {
       border: 1px solid #000000 !important;
-      padding: 3px 4px !important;
+      padding: 4px 4px !important;
       font-weight: 700 !important;
       text-align: center !important;
       background-color: #ffffff !important;
       color: #000000 !important;
-      font-size: 11px;
+      font-size: 11.5px;
       word-break: break-word;
     }
 
     .quote-grid-cell {
       border: 1px solid #000000 !important;
-      padding: 2px 4px !important;
-      height: 19px;
+      padding: 3px 4px !important;
+      min-height: 22px;
       vertical-align: middle;
       color: #0f172a;
-      font-size: 11px;
+      font-size: 11.5px;
       word-break: break-word;
     }
 
@@ -360,6 +357,7 @@
       page-break-inside: avoid;
     }
 
+    /* Ajustes responsivos en teléfonos para evitar distorsión o desborde */
     @media (max-width: 639px) {
       .quote-paper {
         padding: 14px 12px;
@@ -399,20 +397,19 @@
         text-align: left !important;
       }
 
-      .quote-summary-row {
-        flex-direction: column-reverse;
-        gap: 8px;
+      .quote-totals-row {
+        justify-content: stretch;
+        margin-top: 6px;
       }
 
       .quote-totals-box-wrap {
         width: 100%;
         min-width: 0;
-        justify-content: flex-end;
       }
 
       .bank-card-box {
-        width: 100%;
-        margin-top: 0;
+        max-width: 100%;
+        margin-top: 10px;
       }
 
       .bank-card-grid {
@@ -428,14 +425,15 @@
 
       .signatures-row {
         gap: 20px;
-        margin-top: 24px;
+        margin-top: 28px;
       }
     }
 
+    /* Configuración exclusiva para Impresión / Exportar PDF */
     @media print {
       @page {
         size: letter portrait;
-        margin: 0.35in;
+        margin: 0.4in;
       }
 
       body {
@@ -482,7 +480,7 @@
       .quote-company-center {
         order: 0 !important;
         flex-basis: auto !important;
-        font-size: 12px !important;
+        font-size: 13px !important;
       }
 
       .quote-meta-flex {
@@ -499,17 +497,17 @@
         text-align: right !important;
       }
 
-      .quote-summary-row {
-        flex-direction: row !important;
+      .quote-totals-row {
+        justify-content: flex-end !important;
       }
 
       .quote-totals-box-wrap {
-        width: 28% !important;
+        width: 26% !important;
       }
 
       .bank-card-box {
-        flex: 1 !important;
-        margin-top: 4px !important;
+        max-width: 72% !important;
+        margin-top: -28px !important;
       }
 
       .bank-card-grid {
@@ -561,7 +559,9 @@
     <!-- CONTENIDO DE PESTAÑAS -->
     <main class="flex-1 p-3 sm:p-5">
 
-      <!-- PESTAÑA 1: LISTADO DE COTIZACIONES -->
+      <!-- ========================================================= -->
+      <!-- PESTAÑA 1: LISTADO DE COTIZACIONES                        -->
+      <!-- ========================================================= -->
       <section id="tab-cotizaciones" class="space-y-4">
         <div class="grid grid-cols-3 gap-2">
           <div class="bg-white p-2.5 sm:p-3 rounded-2xl shadow-sm border border-slate-200/80 min-w-0">
@@ -602,7 +602,9 @@
         <div id="quotes-pagination-container"></div>
       </section>
 
-      <!-- PESTAÑA 2: FORMULARIO NUEVA / EDITAR COTIZACIÓN -->
+      <!-- ========================================================= -->
+      <!-- PESTAÑA 2: FORMULARIO NUEVA / EDITAR COTIZACIÓN           -->
+      <!-- ========================================================= -->
       <section id="tab-formulario" class="space-y-4 hidden">
         <div class="flex items-center justify-between gap-2">
           <div class="min-w-0">
@@ -786,7 +788,9 @@
         </div>
       </section>
 
-      <!-- PESTAÑA 3: CATÁLOGOS (CLIENTES Y PRODUCTOS) -->
+      <!-- ========================================================= -->
+      <!-- PESTAÑA 3: CATÁLOGOS (CLIENTES Y PRODUCTOS)               -->
+      <!-- ========================================================= -->
       <section id="tab-catalogos" class="space-y-4 hidden">
         <div class="grid grid-cols-2 bg-slate-200/80 p-1 rounded-2xl">
           <button type="button" id="subtab-btn-clientes" onclick="switchCatalogSubtab('clientes')" class="py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-900 shadow-sm transition">
@@ -864,7 +868,9 @@
         </div>
       </section>
 
-      <!-- PESTAÑA 4: CONFIGURACIÓN, BANCOS Y EXPORTAR APK / HTML -->
+      <!-- ========================================================= -->
+      <!-- PESTAÑA 4: CONFIGURACIÓN, BANCOS Y EXPORTAR APK / HTML    -->
+      <!-- ========================================================= -->
       <section id="tab-config" class="space-y-4 hidden">
 
         <form onsubmit="saveCompanyConfig(event)" class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200/80 space-y-3.5">
@@ -1033,7 +1039,9 @@
     </nav>
   </div>
 
-  <!-- MODAL RÁPIDO: CREAR CLIENTE -->
+  <!-- ===================================================================== -->
+  <!-- MODAL RÁPIDO: CREAR CLIENTE                                           -->
+  <!-- ===================================================================== -->
   <div id="modal-quick-client" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 hidden">
     <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl overflow-hidden">
       <div class="bg-slate-900 text-white px-4 py-3 flex items-center justify-between">
@@ -1069,7 +1077,9 @@
     </div>
   </div>
 
-  <!-- MODAL RÁPIDO: CREAR PRODUCTO -->
+  <!-- ===================================================================== -->
+  <!-- MODAL RÁPIDO: CREAR PRODUCTO                                          -->
+  <!-- ===================================================================== -->
   <div id="modal-quick-product" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl overflow-hidden">
       <div class="bg-slate-900 text-white px-4 py-3 flex items-center justify-between">
@@ -1093,7 +1103,9 @@
     </div>
   </div>
 
-  <!-- MODAL VISTA PREVIA & DESCARGA PDF / EXCEL INDIVIDUAL -->
+  <!-- ===================================================================== -->
+  <!-- MODAL VISTA PREVIA & DESCARGA PDF / EXCEL INDIVIDUAL                  -->
+  <!-- ===================================================================== -->
   <div id="print-modal" class="fixed inset-0 z-50 bg-slate-900/85 flex flex-col hidden">
     <div id="print-toolbar" class="no-print bg-slate-900 text-white px-3 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 border-b border-slate-700 shrink-0">
       <button type="button" onclick="closePrintModal()" class="flex items-center gap-1.5 text-xs font-semibold bg-slate-800 hover:bg-slate-700 px-3 py-2 rounded-xl">
@@ -1118,7 +1130,9 @@
     </div>
   </div>
 
-  <!-- TOAST DE NOTIFICACIÓN -->
+  <!-- ===================================================================== -->
+  <!-- TOAST DE NOTIFICACIÓN                                                 -->
+  <!-- ===================================================================== -->
   <div id="toast-box" class="no-print fixed top-16 left-1/2 -translate-x-1/2 z-50 pointer-events-none transition-all duration-300 opacity-0 -translate-y-3 max-w-[92vw]">
     <div id="toast-content" class="bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-xl flex items-center gap-2 border border-slate-700">
       <i class="fa-solid fa-circle-check text-emerald-400 shrink-0"></i>
@@ -1392,7 +1406,7 @@
     }
 
     // =========================================================================
-    // DESCARGA Y COMPARTIR REAL EN CAPACITOR / APK / WEBVIEW / NAVEGADOR
+    // DESCARGA ROBUSTA COMPATIBLE CON CAPACITOR / APK / WEBVIEW / NAVEGADOR
     // =========================================================================
     async function blobToDataUrl(blob) {
       return new Promise((resolve, reject) => {
@@ -1403,83 +1417,135 @@
       });
     }
 
-    function getCapacitorPlugins() {
+    function getCapacitorPlugin(pluginName) {
       const cap = window.Capacitor;
-      if (!cap) return {};
-      const plugins = cap.Plugins ? { ...cap.Plugins } : {};
-      if (!plugins.Filesystem && cap.Filesystem) plugins.Filesystem = cap.Filesystem;
-      if (!plugins.Share && cap.Share) plugins.Share = cap.Share;
-      return plugins;
+      if (!cap) return null;
+      if (cap.Plugins && cap.Plugins[pluginName]) {
+        return cap.Plugins[pluginName];
+      }
+      if (typeof cap.registerPlugin === "function") {
+        try {
+          if (!window._capPluginCache) window._capPluginCache = {};
+          if (!window._capPluginCache[pluginName]) {
+            window._capPluginCache[pluginName] = cap.registerPlugin(pluginName);
+          }
+          return window._capPluginCache[pluginName];
+        } catch (err) {
+          console.warn("registerPlugin error:", pluginName, err);
+        }
+      }
+      return null;
     }
 
     async function dispatchFileDownload(blob, filename, mimeType = "application/octet-stream") {
       const safeBlob = blob instanceof Blob ? blob : new Blob([blob], { type: mimeType });
-      const plugins = getCapacitorPlugins();
-      let handled = false;
+      const cap = window.Capacitor;
+      const isNative = Boolean(cap && typeof cap.isNativePlatform === "function" && cap.isNativePlatform());
 
-      if (plugins.Filesystem && typeof plugins.Filesystem.writeFile === "function") {
+      const Filesystem = getCapacitorPlugin("Filesystem");
+      const Share = getCapacitorPlugin("Share");
+
+      // 1. Capacitor Filesystem + Share en APK nativo
+      if (Filesystem && typeof Filesystem.writeFile === "function") {
         try {
           const base64Full = await blobToDataUrl(safeBlob);
           const base64Data = String(base64Full).split(",")[1] || "";
-          const dir = (plugins.Filesystem.Directory && (plugins.Filesystem.Directory.Documents || plugins.Filesystem.Directory.Cache)) || "DOCUMENTS";
+          const dir =
+            (Filesystem.Directory && (Filesystem.Directory.Cache || Filesystem.Directory.Documents)) ||
+            "CACHE";
           const path = `Cotizaciones/${filename}`;
 
-          const written = await plugins.Filesystem.writeFile({
+          const written = await Filesystem.writeFile({
             path,
             data: base64Data,
             directory: dir,
             recursive: true
           });
 
-          if (plugins.Share && typeof plugins.Share.share === "function" && written && written.uri) {
-            await plugins.Share.share({
+          if (Share && typeof Share.share === "function" && written && written.uri) {
+            await Share.share({
               title: filename,
               text: filename,
               url: written.uri,
               dialogTitle: "Guardar o compartir archivo"
             });
-            handled = true;
-          } else if (written && written.uri) {
-            handled = true;
+            return true;
+          }
+          if (written && written.uri) {
+            return true;
           }
         } catch (e) {
-          if (e && e.name === "AbortError") return { ok: true, shared: true };
+          if (e && e.name === "AbortError") return false;
           console.warn("Capacitor Filesystem/Share fallback:", e);
         }
       }
 
-      if (!handled) {
-        try {
-          if (typeof File === "function" && typeof navigator.share === "function") {
-            const fileObj = new File([safeBlob], filename, { type: mimeType });
-            if (!navigator.canShare || navigator.canShare({ files: [fileObj] })) {
-              await navigator.share({
-                files: [fileObj],
-                title: filename
-              });
-              handled = true;
-            }
+      // 2. Web Share API con archivos (Android WebView / navegadores compatibles)
+      try {
+        if (typeof File === "function" && typeof navigator.share === "function") {
+          const fileObj = new File([safeBlob], filename, { type: mimeType });
+          if (!navigator.canShare || navigator.canShare({ files: [fileObj] })) {
+            await navigator.share({
+              files: [fileObj],
+              title: filename
+            });
+            return true;
           }
-        } catch (e) {
-          if (e && e.name === "AbortError") return { ok: true, shared: true };
-          console.warn("navigator.share fallback:", e);
         }
+      } catch (e) {
+        if (e && e.name === "AbortError") return false;
+        console.warn("navigator.share fallback:", e);
       }
 
-      const url = URL.createObjectURL(safeBlob);
-      const a = document.createElement("a");
-      a.style.display = "none";
-      a.href = url;
-      a.download = filename;
-      a.rel = "noopener";
-      document.body.appendChild(a);
-      a.click();
-      setTimeout(() => {
-        if (a.parentNode) document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-      }, 5000);
+      if (isNative) {
+        showToast("No se pudo abrir el menú de compartir en el APK", true);
+        return false;
+      }
 
-      return { ok: true, shared: handled };
+      // 3. Descarga estándar en navegador de escritorio / web
+      const anchorDownload = () => {
+        const url = URL.createObjectURL(safeBlob);
+        const a = document.createElement("a");
+        a.style.display = "none";
+        a.href = url;
+        a.download = filename;
+        a.rel = "noopener";
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => {
+          if (a.parentNode) document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+        }, 5000);
+      };
+
+      const dataUrlFallback = async () => {
+        try {
+          const dataUrl = await blobToDataUrl(safeBlob);
+          const a = document.createElement("a");
+          a.style.display = "none";
+          a.href = dataUrl;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          setTimeout(() => {
+            if (a.parentNode) document.body.removeChild(a);
+          }, 2500);
+        } catch (err) {
+          console.error("Fallback dataUrl error:", err);
+        }
+      };
+
+      try {
+        anchorDownload();
+        if (safeBlob.size < 6 * 1024 * 1024) {
+          setTimeout(() => {
+            dataUrlFallback();
+          }, 600);
+        }
+      } catch (err) {
+        await dataUrlFallback();
+      }
+      return true;
     }
 
     // =========================================================================
@@ -2229,11 +2295,8 @@
       const q = DB.cotizaciones.find(item => item.id === Number(quoteId));
       if (!q) return showToast("Cotización no encontrada", true);
       const serial = (q.numero_cotizacion || formatSerialCode(q.id)).replace(/[^a-zA-Z0-9_-]+/g, "_");
-      const filename = `cotizacion_${serial}.xls`;
-      const res = await triggerDownloadBlob(buildExcelHTMLForQuotes([q]), filename);
-      if (res && res.ok) {
-        showToast(res.shared ? `Compartido: ${filename}` : `Excel ${filename} listo`);
-      }
+      const ok = await triggerDownloadBlob(buildExcelHTMLForQuotes([q]), `cotizacion_${serial}.xls`);
+      if (ok) showToast(`Excel de ${q.numero_cotizacion || serial} listo`);
     }
 
     async function exportQuotesToExcel() {
@@ -2241,11 +2304,8 @@
         return showToast("No hay cotizaciones para exportar", true);
       }
       const sorted = [...DB.cotizaciones].sort((a, b) => a.id - b.id);
-      const filename = `cotizaciones_detalladas_${getTodayISO()}.xls`;
-      const res = await triggerDownloadBlob(buildExcelHTMLForQuotes(sorted), filename);
-      if (res && res.ok) {
-        showToast(res.shared ? `Compartido: ${filename}` : `Excel ${filename} listo`);
-      }
+      const ok = await triggerDownloadBlob(buildExcelHTMLForQuotes(sorted), `cotizaciones_detalladas_${getTodayISO()}.xls`);
+      if (ok) showToast("Excel general listo");
     }
 
     function downloadCurrentPreviewExcel() {
@@ -2678,9 +2738,8 @@
         htmlSource = htmlSource.replace(markerRegex, `/*__PRELOADED_DATA_START__*/${serializedDB}/*__PRELOADED_DATA_END__*/`);
         const blob = new Blob([htmlSource], { type: "text/html;charset=utf-8" });
         const safeName = (DB.configuraciones.nombre_mi_compania || "Cotizador").toLowerCase().replace(/[^a-z0-9]+/g, "_");
-        const filename = `app_${safeName}_preconfigurada.html`;
-        const res = await dispatchFileDownload(blob, filename, "text/html;charset=utf-8");
-        if (res && res.ok) showToast(res.shared ? `Compartido: ${filename}` : `App ${filename} lista`);
+        const ok = await dispatchFileDownload(blob, `app_${safeName}_preconfigurada.html`, "text/html;charset=utf-8");
+        if (ok) showToast("App preconfigurada lista");
       } catch (err) {
         showToast("Error al exportar", true);
       }
@@ -2688,9 +2747,8 @@
 
     async function exportBackupJSON() {
       const blob = new Blob([JSON.stringify(DB, null, 2)], { type: "application/json" });
-      const filename = `respaldo_cotizaciones_${getTodayISO()}.json`;
-      const res = await dispatchFileDownload(blob, filename, "application/json");
-      if (res && res.ok) showToast(res.shared ? `Compartido: ${filename}` : `Respaldo ${filename} listo`);
+      const ok = await dispatchFileDownload(blob, `respaldo_cotizaciones_${getTodayISO()}.json`, "application/json");
+      if (ok) showToast("Respaldo JSON listo");
     }
 
     function importBackupJSON(event) {
@@ -2717,7 +2775,7 @@
     }
 
     // =========================================================================
-    // VISTA PREVIA RESPONSIVA Y DESCARGA DE PDF POR COTIZACIÓN
+    // VISTA PREVIA RESPONSIVA Y DESCARGA DE PDF POR COTIZACIÓN (TAMAÑO CARTA)
     // =========================================================================
     function renderQuoteDocumentHTML(quoteId) {
       const q = DB.cotizaciones.find(item => item.id === Number(quoteId));
@@ -2742,7 +2800,7 @@
       const serialCode = escapeHTML(q.numero_cotizacion || formatSerialCode(q.id));
 
       const items = Array.isArray(q.items) ? q.items : [];
-      const totalRows = Math.max(items.length, 9);
+      const totalRows = Math.max(items.length, 10);
       let tableRowsHTML = "";
 
       for (let i = 0; i < totalRows; i++) {
@@ -2795,9 +2853,9 @@
                     </div>
 
                     <div class="quote-company-center">
-                      <div style="font-size:14px; font-weight:700; color:#000000;">${escapeHTML(cfg.nombre_mi_compania)}</div>
+                      <div style="font-size:14.5px; font-weight:700; color:#000000;">${escapeHTML(cfg.nombre_mi_compania)}</div>
                       <div style="margin-top:1px;">${dirLines}</div>
-                      <div style="margin-top:2px; font-weight:600;">${escapeHTML(cfg.rif_comp)}</div>
+                      <div style="margin-top:3px; font-weight:600;">${escapeHTML(cfg.rif_comp)}</div>
                       <div>TELÉFONO: ${escapeHTML(cfg.telefono)}</div>
                       <div>
                         <a href="mailto:${escapeHTML(cfg.correo)}" style="color:#0000ee; text-decoration:underline;">${escapeHTML(cfg.correo)}</a>
@@ -2809,11 +2867,11 @@
                     </div>
                   </div>
 
-                  <div style="text-align:center; font-weight:700; font-size:11.5px; line-height:1.3; color:#0f172a; text-transform:uppercase; margin-top:2px;">
+                  <div style="text-align:center; font-weight:700; font-size:12px; line-height:1.35; color:#0f172a; text-transform:uppercase; margin-top:2px;">
                     ${titleLines}
                   </div>
 
-                  <hr style="border:none; border-top:2px solid #000000; margin:8px 0 10px 0;" />
+                  <hr style="border:none; border-top:2px solid #000000; margin:10px 0 12px 0;" />
 
                   <div class="quote-meta-flex">
                     <div class="quote-client-col">
@@ -2832,10 +2890,10 @@
                     </div>
 
                     <div class="quote-date-col">
-                      <div style="margin-bottom:5px; font-weight:800; font-size:12px; color:#0f172a;">
+                      <div style="margin-bottom:6px; font-weight:800; font-size:12.5px; color:#0f172a;">
                         COTIZACIÓN NRO: <span style="border-bottom:1.5px solid #000000; padding:0 4px;">${serialCode}</span>
                       </div>
-                      <span style="font-weight:700; color:#0f172a; font-size:10.5px; text-transform:uppercase; letter-spacing:0.03em;">Fecha de Emisión</span>
+                      <span style="font-weight:700; color:#0f172a; font-size:11px; text-transform:uppercase; letter-spacing:0.03em;">Fecha de Emisión</span>
                       <span style="color:#1e293b; margin-top:2px; border-bottom:1.5px solid #000000; padding-bottom:2px; width:100%;">${escapeHTML(longSpanishDate)}</span>
                     </div>
                   </div>
@@ -2854,22 +2912,9 @@
           </table>
 
           <div class="print-closing-block">
-            <div class="quote-summary-row">
-              <div class="bank-card-box">
-                <div class="bank-card-header">
-                  <span>Datos Bancarios para Pago</span>
-                  <span style="font-weight:600; color:#64748b;">Sólo para uso en la oficina</span>
-                </div>
-                <div class="bank-card-grid">
-                  <div><span style="color:#475569; font-weight:600;">Titular:</span> <span style="font-weight:700;">${escapeHTML(bank.datos_bancarios_responsable)}</span></div>
-                  <div><span style="color:#475569; font-weight:600;">Cédula / RIF:</span> <span style="font-weight:700;">${escapeHTML(bank.datos_bancarios_cedula)}</span></div>
-                  <div><span style="color:#475569; font-weight:600;">Banco:</span> <span style="font-weight:700;">${escapeHTML(bank.datos_bancarios_banco_texto)}</span></div>
-                  <div><span style="color:#475569; font-weight:600;">Cuenta Nro.:</span> <span style="font-family:monospace; font-size:11px; font-weight:700; word-break:break-all;">${escapeHTML(bank.datos_bancarios_nro_cuenta)}</span></div>
-                </div>
-              </div>
-
+            <div class="quote-totals-row">
               <div class="quote-totals-box-wrap">
-                <div style="width:45%; text-align:right; padding-right:6px; padding-top:3px; font-weight:700; font-size:12px;">
+                <div style="width:45%; text-align:right; padding-right:6px; padding-top:4px; font-weight:700; font-size:12.5px;">
                   TOTAL
                 </div>
                 <div style="width:55%;">
@@ -2878,6 +2923,19 @@
                   <div class="quote-total-empty"></div>
                   <div class="quote-total-empty"></div>
                 </div>
+              </div>
+            </div>
+
+            <div class="bank-card-box">
+              <div class="bank-card-header">
+                <span>Datos Bancarios para Pago</span>
+                <span style="font-weight:600; color:#64748b;">Sólo para uso en la oficina</span>
+              </div>
+              <div class="bank-card-grid">
+                <div><span style="color:#475569; font-weight:600;">Titular:</span> <span style="font-weight:700;">${escapeHTML(bank.datos_bancarios_responsable)}</span></div>
+                <div><span style="color:#475569; font-weight:600;">Cédula / RIF:</span> <span style="font-weight:700;">${escapeHTML(bank.datos_bancarios_cedula)}</span></div>
+                <div><span style="color:#475569; font-weight:600;">Banco:</span> <span style="font-weight:700;">${escapeHTML(bank.datos_bancarios_banco_texto)}</span></div>
+                <div><span style="color:#475569; font-weight:600;">Cuenta Nro.:</span> <span style="font-family:monospace; font-size:11.5px; font-weight:700; word-break:break-all;">${escapeHTML(bank.datos_bancarios_nro_cuenta)}</span></div>
               </div>
             </div>
 
@@ -2910,7 +2968,7 @@
       window.print();
     }
 
-    async function rasterizeImageSrcToPng(src, targetSize = 160) {
+    async function rasterizeImageSrcToPng(src, targetSize = 180) {
       return new Promise(resolve => {
         if (!src) return resolve("");
         const img = new Image();
@@ -2922,9 +2980,11 @@
             canvas.height = targetSize;
             const ctx = canvas.getContext("2d");
             ctx.clearRect(0, 0, targetSize, targetSize);
-            const ratio = Math.min(targetSize / (img.naturalWidth || targetSize), targetSize / (img.naturalHeight || targetSize));
-            const drawW = (img.naturalWidth || targetSize) * ratio;
-            const drawH = (img.naturalHeight || targetSize) * ratio;
+            const natW = img.naturalWidth || targetSize;
+            const natH = img.naturalHeight || targetSize;
+            const ratio = Math.min(targetSize / natW, targetSize / natH);
+            const drawW = natW * ratio;
+            const drawH = natH * ratio;
             const offsetX = (targetSize - drawW) / 2;
             const offsetY = (targetSize - drawH) / 2;
             ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
@@ -2946,11 +3006,12 @@
       const serial = (q.numero_cotizacion || formatSerialCode(q.id)).replace(/[^a-zA-Z0-9_-]+/g, "_");
       const filename = `cotizacion_${serial}.pdf`;
 
+      // Formato Carta (Letter): 8.5in x 11in = 612pt x 792pt
       const LETTER_WIDTH_PT = 612;
       const LETTER_HEIGHT_PT = 792;
-      const MARGIN_PT = 22;
+      const MARGIN_PT = 28.8; // ~0.4 in
       const PRINTABLE_WIDTH_PT = LETTER_WIDTH_PT - MARGIN_PT * 2;
-      const PRINTABLE_HEIGHT_PT = LETTER_HEIGHT_PT - MARGIN_PT * 2;
+      const MAX_HEIGHT_PT = LETTER_HEIGHT_PT - MARGIN_PT * 2;
       const CAPTURE_WIDTH_PX = 752;
 
       const tempWrapper = document.createElement("div");
@@ -2968,17 +3029,60 @@
       tempPaper.className = "quote-paper";
       tempPaper.style.maxWidth = `${CAPTURE_WIDTH_PX}px`;
       tempPaper.style.width = `${CAPTURE_WIDTH_PX}px`;
-      tempPaper.style.padding = "10px 14px";
+      tempPaper.style.padding = "12px 16px";
       tempPaper.style.boxShadow = "none";
       tempPaper.style.borderRadius = "0";
       tempPaper.style.overflow = "visible";
       tempPaper.innerHTML = rendered.html;
+
+      // Forzar maquetación de escritorio dentro del lienzo carta para evitar colapso móvil
+      const headerFlex = tempPaper.querySelector(".quote-header-flex");
+      if (headerFlex) {
+        headerFlex.style.flexWrap = "nowrap";
+        headerFlex.style.justifyContent = "space-between";
+      }
+      tempPaper.querySelectorAll(".quote-logo-box").forEach(box => {
+        box.style.width = "115px";
+        box.style.height = "96px";
+      });
+      const companyCenter = tempPaper.querySelector(".quote-company-center");
+      if (companyCenter) {
+        companyCenter.style.order = "0";
+        companyCenter.style.flexBasis = "auto";
+        companyCenter.style.fontSize = "12.5px";
+      }
+      const metaFlex = tempPaper.querySelector(".quote-meta-flex");
+      if (metaFlex) {
+        metaFlex.style.flexDirection = "row";
+        metaFlex.style.justifyContent = "space-between";
+        metaFlex.style.alignItems = "flex-start";
+      }
+      const clientCol = tempPaper.querySelector(".quote-client-col");
+      if (clientCol) clientCol.style.width = "65%";
+      const dateCol = tempPaper.querySelector(".quote-date-col");
+      if (dateCol) {
+        dateCol.style.width = "33%";
+        dateCol.style.alignItems = "flex-end";
+        dateCol.style.textAlign = "right";
+      }
+      const totalsRow = tempPaper.querySelector(".quote-totals-row");
+      if (totalsRow) totalsRow.style.justifyContent = "flex-end";
+      const totalsWrap = tempPaper.querySelector(".quote-totals-box-wrap");
+      if (totalsWrap) totalsWrap.style.width = "32%";
+      const bankBox = tempPaper.querySelector(".bank-card-box");
+      if (bankBox) {
+        bankBox.style.maxWidth = "72%";
+        bankBox.style.marginTop = "-28px";
+      }
+      const bankGrid = tempPaper.querySelector(".bank-card-grid");
+      if (bankGrid) bankGrid.style.gridTemplateColumns = "1fr 1fr";
+
       tempWrapper.appendChild(tempPaper);
       document.body.appendChild(tempWrapper);
 
       try {
         if (typeof html2pdf === "function") {
-          showToast("Generando PDF...");
+          showToast("Generando PDF tamaño carta...");
 
           const imgs = Array.from(tempPaper.querySelectorAll("img"));
           await Promise.all(
@@ -3037,12 +3141,11 @@
 
           const renderedWidthPt = PRINTABLE_WIDTH_PT;
           const renderedHeightPt = (canvas.height * renderedWidthPt) / canvas.width;
-          const safeMaxHeightPt = PRINTABLE_HEIGHT_PT * 0.97;
-          const heightFactor = renderedHeightPt > safeMaxHeightPt ? safeMaxHeightPt / renderedHeightPt : 1;
+          const heightFactor = renderedHeightPt > MAX_HEIGHT_PT ? MAX_HEIGHT_PT / renderedHeightPt : 1;
           const finalW = renderedWidthPt * heightFactor;
           const finalH = renderedHeightPt * heightFactor;
           const offsetX = MARGIN_PT + (PRINTABLE_WIDTH_PT - finalW) / 2;
-          const offsetY = MARGIN_PT + Math.max(0, (PRINTABLE_HEIGHT_PT - finalH) * 0.15);
+          const offsetY = MARGIN_PT;
 
           while (pdfDoc.internal.getNumberOfPages() > 1) {
             pdfDoc.deletePage(pdfDoc.internal.getNumberOfPages());
@@ -3051,19 +3154,16 @@
           pdfDoc.addImage(imgData, "JPEG", offsetX, offsetY, finalW, finalH);
 
           const pdfBlob = pdfDoc.output("blob");
-          const res = await dispatchFileDownload(pdfBlob, filename, "application/pdf");
-
-          if (res && res.ok) {
-            showToast(res.shared ? `Compartido: ${filename}` : `PDF ${filename} descargado`);
-          }
+          const ok = await dispatchFileDownload(pdfBlob, filename, "application/pdf");
+          if (ok) showToast(`PDF ${filename} listo`);
         } else {
           openPrintPreview(quoteId);
           window.print();
         }
       } catch (err) {
         console.error(err);
-        showToast("No se pudo generar el PDF automáticamente", true);
         openPrintPreview(quoteId);
+        window.print();
       } finally {
         if (tempWrapper.parentNode) {
           document.body.removeChild(tempWrapper);
