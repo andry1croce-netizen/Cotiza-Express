@@ -545,7 +545,7 @@
           <h1 id="header-company-name" class="font-bold text-sm sm:text-base leading-tight truncate">Setecom Telecomunicaciones C.A.</h1>
           <p class="text-[11px] text-slate-300 flex items-center gap-1.5">
             <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span>
-            Cotizador Offline • PDF & Excel
+            Cotizador Offline • PDF &amp; Excel
           </p>
         </div>
       </div>
@@ -1385,10 +1385,10 @@
     function escapeHTML(str) {
       if (str === null || str === undefined) return "";
       return String(str)
-        .replace(/&/g, "&")
-        .replace(/</g, "<")
-        .replace(/>/g, ">")
-        .replace(/"/g, """);
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
     }
 
     function showToast(msg, isError = false) {
@@ -1406,7 +1406,7 @@
     }
 
     // =========================================================================
-    // DESCARGA ROBUSTA COMPATIBLE CON CAPACITOR APK / WEBVIEW / NAVEGADOR
+    // DESCARGA ROBUSTA COMPATIBLE CON CAPACITOR / APK / WEBVIEW / NAVEGADOR
     // =========================================================================
     async function blobToDataUrl(blob) {
       return new Promise((resolve, reject) => {
@@ -1420,64 +1420,100 @@
     async function dispatchFileDownload(blob, filename, mimeType = "application/octet-stream") {
       const safeBlob = blob instanceof Blob ? blob : new Blob([blob], { type: mimeType });
       const cap = window.Capacitor;
-      const isNative = Boolean(cap && typeof cap.isNativePlatform === "function" && cap.isNativePlatform());
       const plugins = (cap && cap.Plugins) || {};
 
-      // 1. Intentar con @capacitor/filesystem + @capacitor/share en el APK
-      if (isNative && plugins.Filesystem) {
+      // 1. Capacitor Filesystem + Share (cuando el APK tiene los plugins v6 sincronizados)
+      if (plugins.Filesystem && typeof plugins.Filesystem.writeFile === "function") {
         try {
           const base64Full = await blobToDataUrl(safeBlob);
           const base64Data = String(base64Full).split(",")[1] || "";
-          const folder = plugins.Filesystem.Directory ? plugins.Filesystem.Directory.Documents : "DOCUMENTS";
-          const filePath = `Cotizaciones/${filename}`;
+          const dir = (plugins.Filesystem.Directory && (plugins.Filesystem.Directory.Documents || plugins.Filesystem.Directory.Cache)) || "DOCUMENTS";
+          const path = `Cotizaciones/${filename}`;
 
-          const writeRes = await plugins.Filesystem.writeFile({
-            path: filePath,
+          const written = await plugins.Filesystem.writeFile({
+            path,
             data: base64Data,
-            directory: folder,
+            directory: dir,
             recursive: true
           });
 
-          if (plugins.Share && writeRes && writeRes.uri) {
+          if (plugins.Share && typeof plugins.Share.share === "function" && written && written.uri) {
             await plugins.Share.share({
               title: filename,
               text: filename,
-              url: writeRes.uri,
+              url: written.uri,
               dialogTitle: "Guardar o compartir archivo"
             });
+            return;
           }
-          return;
-        } catch (nativeErr) {
-          console.warn("Filesystem/Share no disponible o cancelado:", nativeErr);
+          if (written && written.uri) {
+            return;
+          }
+        } catch (e) {
+          console.warn("Capacitor Filesystem/Share fallback:", e);
         }
       }
 
-      // 2. Intentar Web Share API con archivos (funciona en varios WebViews modernos)
+      // 2. Web Share API con archivos (útil en Android / WebViews compatibles)
       try {
-        if (typeof File === "function" && navigator.canShare) {
+        if (typeof File === "function" && typeof navigator.share === "function") {
           const fileObj = new File([safeBlob], filename, { type: mimeType });
-          if (navigator.canShare({ files: [fileObj] }) && typeof navigator.share === "function") {
-            await navigator.share({ files: [fileObj], title: filename });
+          if (!navigator.canShare || navigator.canShare({ files: [fileObj] })) {
+            await navigator.share({
+              files: [fileObj],
+              title: filename
+            });
             return;
           }
         }
-      } catch (shareErr) {
-        console.warn("navigator.share no completado:", shareErr);
+      } catch (e) {
+        if (e && e.name === "AbortError") return;
+        console.warn("navigator.share fallback:", e);
       }
 
-      // 3. Respaldo estándar en navegador o WebView con DownloadListener
-      const url = URL.createObjectURL(safeBlob);
-      const a = document.createElement("a");
-      a.style.display = "none";
-      a.href = url;
-      a.download = filename;
-      a.rel = "noopener";
-      document.body.appendChild(a);
-      a.click();
-      setTimeout(() => {
-        if (a.parentNode) document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-      }, 5000);
+      // 3. Descarga estándar por enlace en navegador / WebView
+      const anchorDownload = () => {
+        const url = URL.createObjectURL(safeBlob);
+        const a = document.createElement("a");
+        a.style.display = "none";
+        a.href = url;
+        a.download = filename;
+        a.rel = "noopener";
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => {
+          if (a.parentNode) document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+        }, 5000);
+      };
+
+      const dataUrlFallback = async () => {
+        try {
+          const dataUrl = await blobToDataUrl(safeBlob);
+          const a = document.createElement("a");
+          a.style.display = "none";
+          a.href = dataUrl;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          setTimeout(() => {
+            if (a.parentNode) document.body.removeChild(a);
+          }, 2500);
+        } catch (err) {
+          console.error("Fallback dataUrl error:", err);
+        }
+      };
+
+      try {
+        anchorDownload();
+        if (safeBlob.size < 6 * 1024 * 1024) {
+          setTimeout(() => {
+            dataUrlFallback();
+          }, 600);
+        }
+      } catch (err) {
+        await dataUrlFallback();
+      }
     }
 
     // =========================================================================
@@ -2753,12 +2789,12 @@
         } else {
           tableRowsHTML += `
             <tr>
-              <td class="quote-grid-cell"> </td>
-              <td class="quote-grid-cell"> </td>
-              <td class="quote-grid-cell"> </td>
-              <td class="quote-grid-cell"> </td>
-              <td class="quote-grid-cell"> </td>
-              <td class="quote-grid-cell"> </td>
+              <td class="quote-grid-cell">&nbsp;</td>
+              <td class="quote-grid-cell">&nbsp;</td>
+              <td class="quote-grid-cell">&nbsp;</td>
+              <td class="quote-grid-cell">&nbsp;</td>
+              <td class="quote-grid-cell">&nbsp;</td>
+              <td class="quote-grid-cell">&nbsp;</td>
             </tr>
           `;
         }
